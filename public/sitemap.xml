@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Substitua https://SEU-DOMINIO.pages.dev pelo endereço final do site (domínio próprio ou *.pages.dev) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://SEU-DOMINIO.pages.dev/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://SEU-DOMINIO.pages.dev/assets/images/hero-treino.jpg</image:loc>
+      <image:title>Badminton.ASV — Do bairro para o pódio</image:title>
+      <image:caption>Treino da equipe de badminton da Associação Filantrópica Arte Salva Vidas (AFASV) no Caju, Rio de Janeiro.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://SEU-DOMINIO.pages.dev/assets/images/equipe-treinador.jpg</image:loc>
+      <image:title>Equipe de badminton da AFASV com treinador</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://SEU-DOMINIO.pages.dev/assets/images/galeria-equipe-medalhas.jpg</image:loc>
+      <image:title>Atletas da AFASV com medalhas conquistadas</image:title>
+    </image:image>
+  </url>
+</urlset>

@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+
+# Substitua https://SEU-DOMINIO.pages.dev pelo endereço final do site (domínio próprio ou *.pages.dev)
+Sitemap: https://SEU-DOMINIO.pages.dev/sitemap.xml
