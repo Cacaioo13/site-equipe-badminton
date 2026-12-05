@@ -39,6 +39,17 @@
 .gal-note {
   color: var(--muted);
   font-size: 0.95rem;
+  max-width: 58ch;
+}
+
+.gal-note a {
+  color: var(--fg);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.gal-note a:hover {
+  color: var(--red-text);
 }
 
 .mos {
