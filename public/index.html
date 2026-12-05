@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Badminton.ASV — Do bairro para o pódio</title>
+  <title>Badminton ASV | Equipe de Badminton do Caju - RJ</title>
   <meta name="description"
-    content="Equipe de badminton da Associação Filantrópica Arte Salva Vidas (AFASV), no Caju, Rio de Janeiro. Conheça os resultados e apoie os atletas.">
+    content="Conheça a Badminton ASV, equipe de badminton da Associação Filantrópica Arte Salva Vidas (AFASV), no Caju, Rio de Janeiro. Confira nossos atletas, conquistas e como apoiar o projeto.">
   <meta name="theme-color" content="#0B0B0B">
   <meta name="author" content="Associação Filantrópica Arte Salva Vidas (AFASV)">
   <link rel="canonical" href="https://badmintonasv.com.br/">
@@ -65,31 +65,47 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "SportsOrganization",
-      "name": "Badminton.ASV — Associação Filantrópica Arte Salva Vidas",
-      "alternateName": "Badminton AFASV",
-      "url": "https://badmintonasv.com.br/",
-      "taxID": "28.786.425/0001-97",
-      "sport": "Badminton",
-      "foundingDate": "2017",
-      "openingHours": "Mo-Fr 17:00-20:00",
-      "email": "contatobadmintonafasv@gmail.com",
-      "telephone": "+55-21-98047-3086",
-      "logo": "https://badmintonasv.com.br/assets/images/icon-512.png",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Caju, Rio de Janeiro"
-      },
-      "sameAs": [
-        "https://www.instagram.com/badminton.asv/"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Rua General Sampaio, 74 — Fundos",
-        "addressLocality": "Rio de Janeiro",
-        "addressRegion": "RJ",
-        "addressCountry": "BR"
-      }
+      "@graph": [
+        {
+          "@type": "SportsOrganization",
+          "@id": "https://badmintonasv.com.br/#organization",
+          "name": "Badminton ASV — Associação Filantrópica Arte Salva Vidas",
+          "alternateName": "Badminton AFASV",
+          "url": "https://badmintonasv.com.br/",
+          "taxID": "28.786.425/0001-97",
+          "sport": "Badminton",
+          "foundingDate": "2017",
+          "openingHours": "Mo-Fr 17:00-20:00",
+          "email": "contatobadmintonafasv@gmail.com",
+          "telephone": "+55-21-98047-3086",
+          "logo": "https://badmintonasv.com.br/assets/images/icon-512.png",
+          "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "Caju, Rio de Janeiro"
+          },
+          "sameAs": [
+            "https://www.instagram.com/badminton.asv/"
+          ],
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Rua General Sampaio, 74 — Fundos",
+            "addressLocality": "Rio de Janeiro",
+            "addressRegion": "RJ",
+            "addressCountry": "BR"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://badmintonasv.com.br/#website",
+          "url": "https://badmintonasv.com.br/",
+          "name": "Badminton ASV",
+          "alternateName": "Badminton AFASV",
+          "inLanguage": "pt-BR",
+          "publisher": {
+            "@id": "https://badmintonasv.com.br/#organization"
+          }
+        }
+      ]
     }
   </script>
 </head>
@@ -102,7 +118,7 @@
     <div class="hdr-in">
       <a class="brand" href="#topo" aria-label="Badminton.ASV — início">
         <img src="assets/images/logo-icon.png" alt="" width="38" height="38">
-        <b>Badminton<i>.ASV</i></b>
+        <b>Badminton<i>ASV</i></b>
       </a>
 
       <nav class="nav" id="nav" aria-label="Seções do site">
@@ -360,7 +376,8 @@
 
             <div class="vakinha-progress">
               <div class="vakinha-progress-head">
-                <span><b class="tabular">R$&nbsp;55,00</b> arrecadados de <b class="tabular">R$&nbsp;10.000,00</b></span>
+                <span><b class="tabular">R$&nbsp;55,00</b> arrecadados de <b
+                    class="tabular">R$&nbsp;10.000,00</b></span>
                 <span class="vakinha-consult tabular">2 apoiadores · Consulta em 05/12/2026</span>
               </div>
               <div class="vakinha-track" role="progressbar" aria-label="Progresso da campanha na Vakinha"
@@ -369,7 +386,8 @@
                 <div class="vakinha-fill" style="width: 0.55%"></div>
               </div>
               <p class="vakinha-step"><b>Próximo degrau:</b> faltam <b>R$&nbsp;45,00</b> para completar os
-                <b>R$&nbsp;100,00</b> de uma inscrição em competição.</p>
+                <b>R$&nbsp;100,00</b> de uma inscrição em competição.
+              </p>
             </div>
 
             <ul class="vakinha-tiers" aria-label="Faixas de contribuição da campanha">
@@ -412,19 +430,18 @@
             </button>
           </li>
           <li>
-            <button type="button" class="way-btn" aria-pressed="false"
-              data-support-title="Lote de petecas e raquetes"
+            <button type="button" class="way-btn" aria-pressed="false" data-support-title="Lote de petecas e raquetes"
               data-support-detail="Doação física de lotes de petecas iguais às de competição para treino e raquetes para competir em alto nível."
               data-support-wa="Olá! Vi o site do Badminton AFASV e quero combinar a doação de um lote de petecas ou raquetes."
-              data-support-cta="Combinar pelo WhatsApp"
-              data-support-format="Apoio direto — Lote de petecas e raquetes">
+              data-support-cta="Combinar pelo WhatsApp" data-support-format="Apoio direto — Lote de petecas e raquetes">
               <h3>Equipamentos</h3>
               <p>Doação de lote de petecas de competição para treino e raquetes para os atletas competirem.</p>
               <span class="way-tag">Selecionar frente</span>
             </button>
           </li>
           <li>
-            <button type="button" class="way-btn" aria-pressed="false" data-support-title="Lote ou confecção de uniformes"
+            <button type="button" class="way-btn" aria-pressed="false"
+              data-support-title="Lote ou confecção de uniformes"
               data-support-detail="Fornecimento ou confecção de uniformes oficiais para a equipe representar a comunidade nos torneios."
               data-support-wa="Olá! Vi o site do Badminton AFASV e quero combinar doação ou confecção de uniformes da equipe."
               data-support-cta="Combinar pelo WhatsApp" data-support-format="Apoio direto — Uniformes da equipe">
@@ -434,12 +451,10 @@
             </button>
           </li>
           <li>
-            <button type="button" class="way-btn" aria-pressed="false"
-              data-support-title="Kits de lanche e alimentação"
+            <button type="button" class="way-btn" aria-pressed="false" data-support-title="Kits de lanche e alimentação"
               data-support-detail="Entrega de kits de lanche, frutas, água e almoço para os atletas nos dias de competição."
               data-support-wa="Olá! Vi o site do Badminton AFASV e quero combinar a entrega de kits de lanche e almoço para competições."
-              data-support-cta="Combinar pelo WhatsApp"
-              data-support-format="Apoio direto — Kits de lanche e almoço">
+              data-support-cta="Combinar pelo WhatsApp" data-support-format="Apoio direto — Kits de lanche e almoço">
               <h3>Alimentação</h3>
               <p>Doação de kits de lanche e almoço para os atletas durante os campeonatos.</p>
               <span class="way-tag">Selecionar frente</span>
@@ -862,7 +877,8 @@
       <div class="lightbox-media" id="lbMedia"></div>
       <div class="lightbox-foot">
         <p class="lightbox-cap" id="lbCap"></p>
-        <span class="lightbox-credit" id="lbCredit">Fotografia: Marcos Samerson · Uso autorizado pelos responsáveis legais</span>
+        <span class="lightbox-credit" id="lbCredit">Fotografia: Marcos Samerson · Uso autorizado pelos responsáveis
+          legais</span>
       </div>
       <div class="lightbox-thumbs" id="lbThumbs" aria-label="Miniaturas do álbum"></div>
     </div>
