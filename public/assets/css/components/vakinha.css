@@ -1,0 +1,199 @@
+/* Componente: Card da Campanha Vakinha (Apoio Online e Pix da Campanha) */
+.vakinha-card {
+  margin-top: 32px;
+  padding: clamp(22px, 3.6vw, 34px);
+  background: var(--stone);
+  border: 2px solid var(--red);
+  border-left-width: 6px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(250px, 0.85fr);
+  gap: 24px 36px;
+  align-items: start;
+}
+
+.vakinha-badge {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--red-text);
+  margin-bottom: 6px;
+}
+
+.vakinha-card h3 {
+  font: italic 800 clamp(1.75rem, 3.2vw, 2.5rem) / 1 var(--display);
+  text-transform: uppercase;
+}
+
+.vakinha-desc {
+  margin-top: 12px;
+  max-width: 48em;
+  color: var(--fg);
+}
+
+.vakinha-recipient {
+  margin-top: 10px;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.vakinha-recipient b {
+  color: var(--fg);
+}
+
+.vakinha-progress {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.vakinha-progress-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 14px;
+  font-size: 0.98rem;
+}
+
+.vakinha-progress-head b {
+  color: var(--red-text);
+  font-size: 1.08rem;
+}
+
+.vakinha-consult {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.vakinha-track {
+  height: 10px;
+  margin: 10px 0 8px;
+  background: var(--stone);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.vakinha-fill {
+  height: 100%;
+  min-width: 2px;
+  background: var(--red);
+}
+
+.vakinha-step {
+  font-size: 0.92rem;
+  color: var(--fg);
+}
+
+.vakinha-tiers {
+  list-style: none;
+  padding: 0;
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vakinha-tiers li {
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--red);
+  display: grid;
+  gap: 3px;
+}
+
+.vakinha-tiers b {
+  font: italic 800 1.35rem / 1 var(--display);
+  color: var(--red-text);
+}
+
+.vakinha-tiers span {
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.vakinha-side {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.vakinha-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--fg);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.vakinha-copy:hover {
+  border-color: var(--fg);
+  background: var(--bg);
+}
+
+.vakinha-copy.copied {
+  background: var(--red);
+  border-color: var(--red);
+  color: #ffffff;
+}
+
+.vakinha-pix {
+  margin-top: 4px;
+  padding: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+}
+
+.vakinha-pix-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--red-text);
+}
+
+.vakinha-pix-key {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.vakinha-pix-note {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .vakinha-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .vakinha-tiers {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vakinha-copy {
+    transition: none;
+  }
+}

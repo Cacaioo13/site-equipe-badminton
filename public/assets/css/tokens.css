@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Design Tokens — Badminton.ASV (AFASV)
+   Paleta editorial esportiva com alto contraste (WCAG AA+) e tema claro/escuro
+   ========================================================================== */
+
+:root {
+  /* Cores de marca */
+  --red: #D91E2A;
+  --red-ink: #B8121E;
+  --red-text: #C41621; /* >= 5.5:1 sobre papel (#FFFFFF) e >= 4.7:1 sobre pedra (#EDEBE8) */
+  --red-on-dark: #FF5762; /* >= 5.4:1 sobre #121212 e >= 5.8:1 sobre #0B0B0B */
+
+  /* Superfícies e textos (tema claro padrão) */
+  --ink: #0B0B0B;
+  --paper: #FFFFFF;
+  --stone: #EDEBE8;
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --muted: #5A5855;
+  --line: #D9D6D2;
+  --bar: #0B0B0B;
+  --surface-dark: #0B0B0B;
+  --surface-footer: #050505;
+  --on-dark: #F3F1EE;
+  --on-dark-muted: #C2BEB9;
+
+  /* Tokens semânticos para botões secundários sobre superfície padrão */
+  --btn-sec-bg: #0B0B0B;
+  --btn-sec-fg: #FFFFFF;
+  --btn-sec-border: #0B0B0B;
+
+  /* Tipografia */
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Ritmo, container e movimento */
+  --pad: clamp(20px, 5vw, 72px);
+  --max: 1240px;
+  --header-h: 70px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-sm: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --fg: #F3F1EE;
+    --muted: #C2BEB9;
+    --line: #33312F;
+    --bar: #F3F1EE;
+    --stone: #1B1B1B;
+    --red-text: var(--red-on-dark);
+    --btn-sec-bg: #F3F1EE;
+    --btn-sec-fg: #0B0B0B;
+    --btn-sec-border: #F3F1EE;
+  }
+}

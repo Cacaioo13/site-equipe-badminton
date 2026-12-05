@@ -1,0 +1,5 @@
+# Arquivos brutos pesados e legado fora do deploy
+FTS ALTA RESOLUÇÃO/
+_legacy/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,174 @@
+/* Componente: Proposta Executiva de 2 Páginas (Impressão / Salvar em PDF) */
+.proposal-sheet {
+  display: none;
+}
+
+@page {
+  size: A4;
+  margin: 15mm 16mm;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0b0b0b !important;
+    font: 400 10.5pt / 1.45 var(--body);
+    overflow: visible !important;
+  }
+
+  .skip,
+  .hdr,
+  main,
+  .ftr,
+  .lightbox {
+    display: none !important;
+  }
+
+  .proposal-sheet {
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+    color: #0b0b0b;
+  }
+
+  .prop-page {
+    padding: 0;
+  }
+
+  .prop-page-1 {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .prop-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16pt;
+    border-bottom: 2.5pt solid #d91e2a;
+    padding-bottom: 10pt;
+    margin-bottom: 16pt;
+  }
+
+  .prop-brand {
+    font: italic 800 22pt / 1 var(--display);
+    text-transform: uppercase;
+  }
+
+  .prop-brand span {
+    color: #b8121e;
+  }
+
+  .prop-meta {
+    text-align: right;
+    font-size: 9pt;
+    color: #444444;
+  }
+
+  .prop-title {
+    font: italic 800 28pt / 0.96 var(--display);
+    text-transform: uppercase;
+    margin-bottom: 8pt;
+  }
+
+  .prop-lead {
+    font-size: 11pt;
+    color: #222222;
+    margin-bottom: 16pt;
+  }
+
+  .prop-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10pt;
+    margin-bottom: 16pt;
+  }
+
+  .prop-stat {
+    border: 1.5pt solid #0b0b0b;
+    padding: 9pt 10pt;
+  }
+
+  .prop-stat b {
+    display: block;
+    font: italic 800 20pt / 1 var(--display);
+    color: #b8121e;
+  }
+
+  .prop-stat span {
+    font-size: 8.8pt;
+    font-weight: 600;
+    color: #333333;
+  }
+
+  .prop-h {
+    font: italic 800 15pt / 1.05 var(--display);
+    text-transform: uppercase;
+    margin: 14pt 0 6pt;
+    padding-bottom: 4pt;
+    border-bottom: 1pt solid #d9d6d2;
+  }
+
+  .prop-list {
+    margin: 0;
+    padding-left: 14pt;
+    display: grid;
+    gap: 5pt;
+  }
+
+  .prop-tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10pt;
+    margin: 10pt 0 12pt;
+  }
+
+  .prop-tier {
+    border: 1.5pt solid #0b0b0b;
+    padding: 10pt;
+  }
+
+  .prop-tier.is-main {
+    border-color: #b8121e;
+  }
+
+  .prop-tier h3 {
+    font: italic 800 14pt / 1 var(--display);
+    text-transform: uppercase;
+  }
+
+  .prop-tier .prop-price {
+    font: italic 800 18pt / 1.1 var(--display);
+    color: #b8121e;
+    margin: 6pt 0;
+  }
+
+  .prop-tier p {
+    font-size: 9.2pt;
+    margin-bottom: 6pt;
+  }
+
+  .prop-tier ul {
+    margin: 0;
+    padding-left: 12pt;
+    font-size: 8.8pt;
+    display: grid;
+    gap: 3pt;
+  }
+
+  .prop-box {
+    border-left: 3pt solid #b8121e;
+    background: #f5f4f2;
+    padding: 10pt 12pt;
+    margin: 12pt 0;
+    font-size: 9.8pt;
+  }
+
+  .prop-contacts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8pt 16pt;
+    margin-top: 10pt;
+    font-size: 9.5pt;
+  }
+}
