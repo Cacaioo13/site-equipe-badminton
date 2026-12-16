@@ -35,7 +35,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/icon-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="assets/images/icon-192.png">
-  <link rel="manifest" href="site.webmanifest">
+  <script>document.documentElement.classList.add('has-js'); if (location.protocol !== 'file:') { var m = document.createElement('link'); m.rel = 'manifest'; m.href = 'site.webmanifest'; document.head.appendChild(m); }</script>
 
   <!-- Preload da imagem principal do Hero e Fontes -->
   <link rel="preload" as="image" href="assets/images/hero-treino.jpg" fetchpriority="high">
@@ -45,7 +45,7 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Source+Sans+3:wght@400;600;700&display=swap"
     rel="stylesheet">
 
-  <!-- Estilos separados por componentes -->
+  <!-- Estilos da Página Inicial -->
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components/header.css">
@@ -53,13 +53,8 @@
   <link rel="stylesheet" href="assets/css/components/results.css">
   <link rel="stylesheet" href="assets/css/components/about.css">
   <link rel="stylesheet" href="assets/css/components/values.css">
-  <link rel="stylesheet" href="assets/css/components/gallery.css">
-  <link rel="stylesheet" href="assets/css/components/support.css">
-  <link rel="stylesheet" href="assets/css/components/vakinha.css">
-  <link rel="stylesheet" href="assets/css/components/plans.css">
-  <link rel="stylesheet" href="assets/css/components/contact.css">
   <link rel="stylesheet" href="assets/css/components/footer.css">
-  <link rel="stylesheet" href="assets/css/components/proposal-print.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
 
   <!-- Dados estruturados (Schema.org) -->
   <script type="application/ld+json">
@@ -121,18 +116,18 @@
         <b>Badminton<i>ASV</i></b>
       </a>
 
-      <nav class="nav" id="nav" aria-label="Seções do site">
+      <nav class="nav" id="nav" aria-label="Navegação principal">
         <a href="#resultados">Resultados</a>
         <a href="#equipe">A equipe</a>
-        <a href="#galeria">Galeria</a>
-        <a href="#apoie">Como apoiar</a>
-        <a href="#planos">Planos</a>
-        <a href="#contato">Contato</a>
-        <a class="btn nav-mobile-cta" href="#apoie"><span>Quero apoiar</span></a>
+        <a href="galeria/index.html">Galeria</a>
+        <a href="apoie/index.html">Como apoiar</a>
+        <a href="empresas/index.html">Empresas</a>
+        <a href="contato/index.html">Contato</a>
+        <a class="btn nav-mobile-cta" href="apoie/index.html"><span>Quero apoiar</span></a>
       </nav>
 
       <div class="hdr-actions">
-        <a class="btn hdr-cta" href="#apoie"><span>Quero apoiar</span></a>
+        <a class="btn hdr-cta" href="apoie/index.html"><span>Quero apoiar</span></a>
 
         <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false"
           aria-controls="nav">
@@ -156,7 +151,7 @@
             trajetória de crianças e adolescentes da comunidade. Na quadra, eles aprendem a lutar pelo
             ponto, a levantar depois da queda e a sonhar mais alto.</p>
           <div class="cta-row">
-            <a class="btn" href="#apoie"><span>Como apoiar a equipe</span></a>
+            <a class="btn" href="apoie/index.html"><span>Como apoiar a equipe</span></a>
             <a class="btn ghost" href="#resultados"><span>Ver resultados</span></a>
           </div>
         </div>
@@ -168,58 +163,316 @@
         <div>
           <h2 id="res-h">Os resultados estão no pódio</h2>
           <p>Por trás de cada medalha existe um atleta que decidiu não desistir.</p>
+
+          <div class="podium-switch" role="group" aria-label="Selecionar período do pódio">
+            <button type="button" class="podium-tab is-active" data-podium-view="historico"
+              aria-pressed="true">Histórico (82)</button>
+            <button type="button" class="podium-tab" data-podium-view="2026" aria-pressed="false">Temporada 2026
+              (42)</button>
+          </div>
+
           <div class="total">
-            <strong data-count="82">82</strong>
-            <span>medalhas conquistadas</span>
+            <strong id="podiumTotal" data-count="82">82</strong>
+            <span id="podiumTotalLabel">medalhas no histórico (inclui 42 em 2026)</span>
+          </div>
+          <p class="podium-readout tabular" id="podiumReadout" aria-live="polite">32 ouros (39%) · 19 pratas (23%) · 31
+            bronzes (38%)</p>
+        </div>
+
+        <div class="podium" id="podium" role="group"
+          aria-label="Pódio interativo de medalhas: clique em uma colocação para ver detalhes">
+          <button type="button" class="col" data-place="2" style="--h:59%" aria-label="2º lugar: 19 medalhas">
+            <span class="lbl"><b data-count="19">19</b><small>2º lugar</small></span>
+            <span class="bar" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="col col-gold" data-place="1" style="--h:100%" aria-label="1º lugar: 32 medalhas">
+            <span class="ball" aria-hidden="true"></span>
+            <span class="lbl"><b data-count="32">32</b><small>1º lugar</small></span>
+            <span class="bar" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="col" data-place="3" style="--h:97%" aria-label="3º lugar: 31 medalhas">
+            <span class="lbl"><b data-count="31">31</b><small>3º lugar</small></span>
+            <span class="bar" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <p class="nac"><span><b>82 no histórico, 42 em 2026:</b> a equipe compete em eventos estaduais da <b>FEBARJ</b>,
+            <b>Jogos Escolares</b> e já esteve em <b>2 campeonatos nacionais</b>.</span></p>
+      </div>
+
+      <div class="season-wrap" aria-labelledby="season-h">
+        <div class="season-head">
+          <div>
+            <h3 id="season-h">Balanço 2026 — 42 medalhas no ano</h3>
+            <p class="season-sub">Dados publicados pela equipe em <a href="https://www.instagram.com/badminton.asv/"
+                target="_blank" rel="noopener noreferrer">@badminton.asv</a> (15/12/2026): <span class="tabular">17
+                ouro · 7 prata · 18 bronze</span> por categoria, modalidade e competição.</p>
+          </div>
+          <div class="chart-tabs" role="tablist" aria-label="Visualizações do balanço 2026">
+            <button type="button" class="chart-tab is-active" id="tab-cat" role="tab" aria-selected="true"
+              aria-controls="panel-cat" data-chart-tab="cat">Por categoria</button>
+            <button type="button" class="chart-tab" id="tab-mod" role="tab" aria-selected="false"
+              aria-controls="panel-mod" data-chart-tab="mod" tabindex="-1">Por modalidade</button>
+            <button type="button" class="chart-tab" id="tab-comp" role="tab" aria-selected="false"
+              aria-controls="panel-comp" data-chart-tab="comp" tabindex="-1">Por competição</button>
           </div>
         </div>
 
-        <div class="podium" id="podium" role="img"
-          aria-label="Medalhas: 32 de primeiro lugar, 19 de segundo lugar e 31 de terceiro lugar">
-          <div class="col" style="--h:59%">
-            <div class="lbl"><b data-count="19">19</b><small>2º lugar</small></div>
-            <div class="bar"></div>
+        <div class="chart-stage">
+          <div class="chart-panel is-active" id="panel-cat" role="tabpanel" aria-labelledby="tab-cat">
+            <div class="hbar-list" data-chart-bars>
+              <button type="button" class="hbar-row"
+                data-detail="Sub-11: 4 de 42 medalhas em 2026 (10% do ano). Fonte: balanço 2026 (@badminton.asv)."
+                style="--pct:23.5%">
+                <span class="hbar-name">Sub-11</span>
+                <span class="hbar-track" aria-hidden="true"><span class="hbar-fill"></span></span>
+                <span class="hbar-val tabular"><b>4</b><small>10%</small></span>
+              </button>
+              <button type="button" class="hbar-row is-selected"
+                data-detail="Sub-13: 17 de 42 medalhas em 2026 (40% do ano). Fonte: balanço 2026 (@badminton.asv)."
+                style="--pct:100%">
+                <span class="hbar-name">Sub-13</span>
+                <span class="hbar-track" aria-hidden="true"><span class="hbar-fill"></span></span>
+                <span class="hbar-val tabular"><b>17</b><small>40%</small></span>
+              </button>
+              <button type="button" class="hbar-row"
+                data-detail="Sub-15: 17 de 42 medalhas em 2026 (40% do ano). Fonte: balanço 2026 (@badminton.asv)."
+                style="--pct:100%">
+                <span class="hbar-name">Sub-15</span>
+                <span class="hbar-track" aria-hidden="true"><span class="hbar-fill"></span></span>
+                <span class="hbar-val tabular"><b>17</b><small>40%</small></span>
+              </button>
+              <button type="button" class="hbar-row"
+                data-detail="Sub-17: 2 de 42 medalhas em 2026 (5% do ano). Fonte: balanço 2026 (@badminton.asv)."
+                style="--pct:11.8%">
+                <span class="hbar-name">Sub-17</span>
+                <span class="hbar-track" aria-hidden="true"><span class="hbar-fill"></span></span>
+                <span class="hbar-val tabular"><b>2</b><small>5%</small></span>
+              </button>
+              <button type="button" class="hbar-row"
+                data-detail="Principal: 2 de 42 medalhas em 2026 (5% do ano). Fonte: balanço 2026 (@badminton.asv)."
+                style="--pct:11.8%">
+                <span class="hbar-name">Principal</span>
+                <span class="hbar-track" aria-hidden="true"><span class="hbar-fill"></span></span>
+                <span class="hbar-val tabular"><b>2</b><small>5%</small></span>
+              </button>
+            </div>
+            <div class="chart-insight" aria-live="polite">
+              <strong id="catInsightTitle">Sub-13 e Sub-15: 34 de 42 medalhas em 2026 (81%)</strong>
+              <p id="catInsightText">Fonte: balanço 2026 em @badminton.asv. Selecione uma categoria acima para ver a
+                participação exata no ano.</p>
+            </div>
           </div>
-          <div class="col col-gold" style="--h:100%">
-            <div class="ball" aria-hidden="true"></div>
-            <div class="lbl"><b data-count="32">32</b><small>1º lugar</small></div>
-            <div class="bar"></div>
+
+          <div class="chart-panel" id="panel-mod" role="tabpanel" aria-labelledby="tab-mod" hidden>
+            <div class="donut-grid">
+              <div class="donut-wrap">
+                <svg class="donut-svg" viewBox="0 0 220 220" role="img"
+                  aria-label="Gráfico de rosca das modalidades em 2026: Simples 22, Duplas 15 e Duplas Mistas 5">
+                  <circle class="donut-track" cx="110" cy="110" r="82" />
+                  <circle class="donut-seg is-active" data-mod-index="0" cx="110" cy="110" r="82"
+                    stroke-dasharray="269.88 515.22" stroke-dashoffset="0" />
+                  <circle class="donut-seg seg-ink" data-mod-index="1" cx="110" cy="110" r="82"
+                    stroke-dasharray="184.01 515.22" stroke-dashoffset="-269.88" />
+                  <circle class="donut-seg seg-muted" data-mod-index="2" cx="110" cy="110" r="82"
+                    stroke-dasharray="61.33 515.22" stroke-dashoffset="-453.89" />
+                </svg>
+                <div class="donut-center" aria-live="polite">
+                  <b class="tabular" id="donutNum">22</b>
+                  <span id="donutLabel">Simples · 52%</span>
+                </div>
+              </div>
+
+              <div class="donut-legend">
+                <button type="button" class="legend-row is-active" data-mod-index="0" data-mod-num="22"
+                  data-mod-label="Simples · 52%"
+                  data-mod-desc="Simples: 22 de 42 medalhas em 2026 (52%). Fonte: balanço 2026 (@badminton.asv).">
+                  <span class="legend-swatch sw-red" aria-hidden="true"></span>
+                  <span class="legend-name">Simples</span>
+                  <span class="legend-val tabular"><b>22</b><small>52%</small></span>
+                </button>
+                <button type="button" class="legend-row" data-mod-index="1" data-mod-num="15"
+                  data-mod-label="Duplas · 36%"
+                  data-mod-desc="Duplas: 15 de 42 medalhas em 2026 (36%). Fonte: balanço 2026 (@badminton.asv).">
+                  <span class="legend-swatch sw-ink" aria-hidden="true"></span>
+                  <span class="legend-name">Duplas</span>
+                  <span class="legend-val tabular"><b>15</b><small>36%</small></span>
+                </button>
+                <button type="button" class="legend-row" data-mod-index="2" data-mod-num="5"
+                  data-mod-label="Duplas Mistas · 12%"
+                  data-mod-desc="Duplas Mistas: 5 de 42 medalhas em 2026 (12%). Fonte: balanço 2026 (@badminton.asv).">
+                  <span class="legend-swatch sw-muted" aria-hidden="true"></span>
+                  <span class="legend-name">Duplas Mistas</span>
+                  <span class="legend-val tabular"><b>5</b><small>12%</small></span>
+                </button>
+                <p class="legend-note" id="modInsightText">Simples: 22 de 42 medalhas em 2026 (52%). Fonte: balanço 2026
+                  (@badminton.asv).</p>
+              </div>
+            </div>
           </div>
-          <div class="col" style="--h:97%">
-            <div class="lbl"><b data-count="31">31</b><small>3º lugar</small></div>
-            <div class="bar"></div>
+
+          <div class="chart-panel" id="panel-comp" role="tabpanel" aria-labelledby="tab-comp" hidden>
+            <div class="stack-bar" role="group"
+              aria-label="Proporção de medalhas por competição em 2026: Circuito 24 (57%), Estadual 14 (33%) e Jogos Escolares 4 (10%)">
+              <button type="button" class="stack-seg seg-circ is-active" data-comp-index="0" style="width:57.14%"
+                aria-label="Circuito: 24 medalhas (57%)">
+                <span class="tabular">57%</span>
+              </button>
+              <button type="button" class="stack-seg seg-est" data-comp-index="1" style="width:33.33%"
+                aria-label="Estadual: 14 medalhas (33%)">
+                <span class="tabular">33%</span>
+              </button>
+              <button type="button" class="stack-seg seg-esc" data-comp-index="2" style="width:9.53%"
+                aria-label="Jogos Escolares: 4 medalhas (10%)">
+                <span class="tabular">10%</span>
+              </button>
+            </div>
+
+            <div class="comp-cards">
+              <button type="button" class="comp-card is-active" data-comp-index="0"
+                data-comp-desc="Circuito (FEBARJ): 24 de 42 medalhas em 2026 (57%), conforme o agrupamento publicado no balanço 2026 (@badminton.asv).">
+                <span class="comp-top"><span class="legend-swatch sw-red" aria-hidden="true"></span>Circuito</span>
+                <b class="tabular">24</b>
+                <small class="tabular">medalhas · 57%</small>
+              </button>
+              <button type="button" class="comp-card" data-comp-index="1"
+                data-comp-desc="Estadual (FEBARJ): 14 de 42 medalhas em 2026 (33%), conforme o agrupamento publicado no balanço 2026 (@badminton.asv).">
+                <span class="comp-top"><span class="legend-swatch sw-ink" aria-hidden="true"></span>Estadual</span>
+                <b class="tabular">14</b>
+                <small class="tabular">medalhas · 33%</small>
+              </button>
+              <button type="button" class="comp-card" data-comp-index="2"
+                data-comp-desc="Jogos Escolares: 4 de 42 medalhas em 2026 (10%). Fonte: balanço 2026 (@badminton.asv).">
+                <span class="comp-top"><span class="legend-swatch sw-muted" aria-hidden="true"></span>Jogos
+                  Escolares</span>
+                <b class="tabular">4</b>
+                <small class="tabular">medalhas · 10%</small>
+              </button>
+            </div>
+
+            <p class="comp-insight" id="compInsightText" aria-live="polite">Circuito (FEBARJ): 24 de 42 medalhas em 2026
+              (57%), conforme o agrupamento publicado no balanço 2026 (@badminton.asv).</p>
           </div>
         </div>
-
-        <p class="nac"><span>A equipe já esteve presente em diversos campeonatos estaduais e em <b>2 campeonatos
-              nacionais</b>, levando a bandeira da AFASV
-            para competições de alto nível.</span></p>
       </div>
     </section>
 
     <section class="about" id="equipe" data-nav="A equipe" aria-labelledby="eq-h">
       <div class="about-in">
-        <div class="ph">
-          <img src="assets/images/equipe-treinador.jpg" width="1200" height="800" loading="lazy" decoding="async"
-            alt="Treinador cumprimentando uma criança durante treino de badminton, com outros jovens atletas ao fundo.">
+        <div class="team-stage" id="teamStage">
+          <div class="ph">
+            <div class="ph-frame" id="teamSwipeArea">
+              <img id="teamSlideImg" src="assets/images/equipe-treinador.jpg" width="1200" height="800" loading="lazy"
+                decoding="async"
+                alt="Treinador cumprimentando uma criança durante treino de badminton, com outros jovens atletas ao fundo.">
+              <div class="ph-scrim" aria-hidden="true"></div>
+
+              <div class="ph-overlay" aria-live="polite">
+                <span class="ph-count tabular" id="teamSlideCount">01 / 04</span>
+                <strong id="teamSlideHook">Outubro de 2022 · A quadra no Caju</strong>
+                <p id="teamSlideCaption">Início do projeto de badminton na AFASV com os primeiros treinos na comunidade.</p>
+              </div>
+
+              <div class="stage-rail" role="group" aria-label="Pontos laterais para trocar as fotos da equipe">
+                <button type="button" class="stage-arrow" id="teamPrevBtn" aria-label="Foto anterior">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="m18 15-6-6-6 6" />
+                  </svg>
+                </button>
+                <div class="stage-dots">
+                  <button type="button" class="stage-dot is-active" data-team-slide="0" aria-pressed="true"
+                    aria-label="Foto 1 de 4: Outubro de 2022 — início do badminton na AFASV">
+                    <span class="stage-dot-pip" aria-hidden="true"></span>
+                  </button>
+                  <button type="button" class="stage-dot" data-team-slide="1" aria-pressed="false"
+                    aria-label="Foto 2 de 4: Treino na quadra do Caju">
+                    <span class="stage-dot-pip" aria-hidden="true"></span>
+                  </button>
+                  <button type="button" class="stage-dot" data-team-slide="2" aria-pressed="false"
+                    aria-label="Foto 3 de 4: Equipe em quadra">
+                    <span class="stage-dot-pip" aria-hidden="true"></span>
+                  </button>
+                  <button type="button" class="stage-dot" data-team-slide="3" aria-pressed="false"
+                    aria-label="Foto 4 de 4: 82 medalhas no histórico, 42 em 2026">
+                    <span class="stage-dot-pip" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <button type="button" class="stage-arrow" id="teamNextBtn" aria-label="Próxima foto">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="about-cap">Toque nos pontos laterais, nos ganchos ao lado ou deslize a foto para percorrer os registros.</p>
         </div>
-        <div>
+
+        <div class="about-copy">
           <h2 id="eq-h">Um projeto que nasceu no bairro</h2>
-          <p>Fundada em 2017 no Rio de Janeiro, a Associação Filantrópica Arte Salva Vidas é uma organização sem fins
-            lucrativos dedicada a promover a inclusão social e o desenvolvimento humano por meio da arte.</p>
-          <p class="small">O badminton da AFASV usa o esporte como ferramenta de transformação para crianças e
-            adolescentes da comunidade. Em meio a ela, uma quadra se tornou o lugar onde sonhos começaram a ganhar
-            forma.</p>
-          <ul class="steps" aria-label="Trajetória da equipe">
-            <li>Começou com treinos, curiosidade e vontade de aprender</li>
-            <li>Vieram as primeiras competições</li>
-            <li>Vieram as primeiras medalhas</li>
-            <li>E vieram novas histórias para contar</li>
+          <p>Fundada em 2017 no Rio de Janeiro, a <b>Associação Filantrópica Arte Salva Vidas (AFASV)</b> é uma
+            organização sem fins lucrativos dedicada à inclusão social e ao desenvolvimento humano por meio da arte.</p>
+          <p class="small">Em <b>outubro de 2022</b>, o badminton começou na quadra da AFASV no Caju como espaço de
+            treino e convivência para crianças e adolescentes da comunidade.</p>
+
+          <ul class="hooks-list" aria-label="Ganchos da trajetória da equipe">
+            <li>
+              <button type="button" class="hook-btn is-active" data-team-slide="0" aria-pressed="true"
+                data-slide-src="assets/images/equipe-treinador.jpg"
+                data-slide-alt="Treinador cumprimentando uma criança durante treino de badminton, com outros jovens atletas ao fundo."
+                data-slide-hook="Outubro de 2022 · A quadra no Caju"
+                data-slide-caption="Início do projeto de badminton na AFASV com os primeiros treinos na comunidade.">
+                <span class="hook-tag tabular">01 · Out/2022</span>
+                <span class="hook-title">Início do badminton na AFASV</span>
+                <span class="hook-sub">Em outubro de 2022 começaram os primeiros treinos na comunidade do Caju.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="hook-btn" data-team-slide="1" aria-pressed="false"
+                data-slide-src="assets/images/album/orientacao-treinador-grupo.jpg"
+                data-slide-alt="Treinador com camisa da equipe orientando empunhadura e postura para o grupo de atletas."
+                data-slide-hook="Treinos de segunda a sexta"
+                data-slide-caption="Das 17h às 20h na quadra do Caju, com orientação técnica em grupo.">
+                <span class="hook-tag">02 · Rotina</span>
+                <span class="hook-title">Treinos regulares no Caju</span>
+                <span class="hook-sub">Atividades de segunda a sexta, das 17h às 20h, do Sub-11 à categoria Principal.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="hook-btn" data-team-slide="2" aria-pressed="false"
+                data-slide-src="assets/images/album/equipe-perfil-raquetes.jpg"
+                data-slide-alt="Formação completa da equipe e comissão técnica perfilados na quadra com raquetes."
+                data-slide-hook="Simples, Duplas e Duplas Mistas"
+                data-slide-caption="Equipe presente em competições estaduais da FEBARJ e nos Jogos Escolares.">
+                <span class="hook-tag">03 · Equipe</span>
+                <span class="hook-title">Formação dentro de quadra</span>
+                <span class="hook-sub">Participação em chaves individuais e em duplas com atletas da comunidade.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="hook-btn" data-team-slide="3" aria-pressed="false"
+                data-slide-src="assets/images/galeria-equipe-medalhas.jpg"
+                data-slide-alt="Grupo de nove atletas da equipe posando juntos na quadra, vários com medalhas no pescoço."
+                data-slide-hook="82 no histórico, 42 em 2026"
+                data-slide-caption="82 medalhas desde outubro de 2022 (incluindo 42 em 2026) e 2 campeonatos nacionais.">
+                <span class="hook-tag">04 · Medalhas</span>
+                <span class="hook-title">82 medalhas no histórico, 42 em 2026</span>
+                <span class="hook-sub">Conquistas acumuladas desde outubro de 2022, incluindo 2 campeonatos nacionais.</span>
+              </button>
+            </li>
           </ul>
+
+          <div class="about-actions">
+            <a class="btn on-light" href="galeria/index.html"><span>Ver álbum completo</span></a>
+            <a class="lnk" href="contato/index.html?plano=Agendar%20visita%20a%20um%20treino%20no%20Caju">Visitar um
+              treino no Caju</a>
+          </div>
         </div>
       </div>
 
-      <!-- FICHA INSTITUCIONAL: quando quiser, também é possível acrescentar nome do treinador, nº de atletas ativos e nomes dos 2 campeonatos nacionais -->
+      <!-- FICHA INSTITUCIONAL: quando quiser, também é possível acrescentar nome do treinador e nº de atletas ativos -->
       <dl class="facts" aria-label="Ficha institucional do projeto">
         <div>
           <dt>Organização</dt>
@@ -232,10 +485,6 @@
         <div>
           <dt>Treinos no Caju</dt>
           <dd class="tabular">Seg. a sex., 17h às 20h</dd>
-        </div>
-        <div>
-          <dt>Alcance competitivo</dt>
-          <dd>2 campeonatos nacionais</dd>
         </div>
       </dl>
     </section>
@@ -256,98 +505,6 @@
       </div>
     </section>
 
-    <section class="gal" id="galeria" data-nav="Galeria" aria-labelledby="gal-h">
-      <div class="gal-in">
-        <div class="gal-head">
-          <h2 id="gal-h">Na quadra e no pódio</h2>
-          <p>Treinos e conquistas dos atletas do badminton da AFASV. Toque ou clique em qualquer foto para ampliar.</p>
-        </div>
-        <div class="mos">
-          <figure class="a">
-            <button type="button" class="mos-trigger"
-              aria-label="Ampliar foto: Grupo de nove atletas da equipe posando juntos na quadra, vários com medalhas no pescoço.">
-              <img src="assets/images/galeria-equipe-medalhas.jpg" width="1400" height="933" loading="lazy"
-                decoding="async"
-                alt="Grupo de nove atletas da equipe posando juntos na quadra, vários com medalhas no pescoço.">
-              <span class="mos-zoom" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
-                </svg>
-              </span>
-            </button>
-          </figure>
-          <figure class="b">
-            <button type="button" class="mos-trigger"
-              aria-label="Ampliar foto: Cinco atletas lado a lado, alguns exibindo medalhas de competições.">
-              <img class="pos-podium" src="assets/images/galeria-atletas-podium.jpg" width="900" height="600"
-                loading="lazy" decoding="async"
-                alt="Cinco atletas lado a lado, alguns exibindo medalhas de competições.">
-              <span class="mos-zoom" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
-                </svg>
-              </span>
-            </button>
-          </figure>
-          <figure class="c">
-            <button type="button" class="mos-trigger"
-              aria-label="Ampliar foto: Atleta saltando para uma batida acima da rede enquanto colegas observam.">
-              <img class="pos-salto" src="assets/images/galeria-salto-rede.jpg" width="900" height="600" loading="lazy"
-                decoding="async" alt="Atleta saltando para uma batida acima da rede enquanto colegas observam.">
-              <span class="mos-zoom" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
-                </svg>
-              </span>
-            </button>
-          </figure>
-          <figure class="d">
-            <button type="button" class="mos-trigger"
-              aria-label="Ampliar foto: Criança se estica para devolver a peteca enquanto colegas aguardam a vez em fila.">
-              <img class="pos-peteca" src="assets/images/galeria-treino-peteca.jpg" width="900" height="600"
-                loading="lazy" decoding="async"
-                alt="Criança se estica para devolver a peteca enquanto colegas aguardam a vez em fila.">
-              <span class="mos-zoom" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
-                </svg>
-              </span>
-            </button>
-          </figure>
-          <figure class="e">
-            <button type="button" class="mos-trigger"
-              aria-label="Ampliar foto: Treino coletivo com atletas se deslocando pela quadra e o treinador agachado, orientando.">
-              <img class="pos-coletivo" src="assets/images/galeria-treino-coletivo.jpg" width="900" height="600"
-                loading="lazy" decoding="async"
-                alt="Treino coletivo com atletas se deslocando pela quadra e o treinador agachado, orientando.">
-              <span class="mos-zoom" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
-                </svg>
-              </span>
-            </button>
-          </figure>
-        </div>
-        <div class="gal-actions">
-          <p class="gal-note">Fotos de crianças e adolescentes publicadas com autorização dos responsáveis legais
-            registrada em ficha. Fotografias: <a href="https://www.instagram.com/marcossamerson/" target="_blank"
-              rel="noopener noreferrer">Marcos Samerson</a> · Remoção ou dúvidas: <a
-              href="mailto:contatobadmintonafasv@gmail.com">contatobadmintonafasv@gmail.com</a>.</p>
-          <button type="button" class="btn outline-theme" id="openAlbumBtn"><span>Ver álbum completo</span></button>
-        </div>
-      </div>
-    </section>
-
     <section class="chal" id="desafio" aria-labelledby="ch-h">
       <div class="chal-in">
         <div>
@@ -355,386 +512,52 @@
           <p class="lead">Já chegamos aos pódios e já representamos nossa comunidade em competições nacionais. Agora
             queremos levar mais atletas, mais vezes e ainda mais longe.</p>
           <p class="end">Queremos que nenhum atleta deixe de competir por falta de recursos.</p>
+          <div class="chal-actions">
+            <a class="btn" href="apoie/index.html"><span>Apoiar a equipe</span></a>
+            <a class="btn ghost" href="empresas/index.html"><span>Cotas para empresas</span></a>
+          </div>
         </div>
         <blockquote>Talento nós já temos. Agora precisamos de oportunidades.</blockquote>
       </div>
     </section>
 
-    <section class="help" id="apoie" data-nav="Como apoiar" aria-labelledby="hp-h">
-      <div class="help-in">
-        <h2 id="hp-h">Apoio direto: pessoas e comunidade</h2>
-        <p class="sub">Contribuições em dinheiro ficam concentradas na vaquinha abaixo. Para doar itens físicos ou
-          serviços diretamente à equipe, escolha uma das frentes pelo WhatsApp.</p>
-
-        <div class="vakinha-card" id="vakinha" aria-labelledby="vk-h">
-          <div class="vakinha-main">
-            <p class="vakinha-badge">Campanha do Badminton · AFASV</p>
-            <h3 id="vk-h">Esporte que transforma: apoie o badminton da AFASV na Vakinha</h3>
-            <p class="vakinha-desc">Campanha de arrecadação para a equipe de badminton da Associação Filantrópica Arte
-              Salva Vidas (AFASV), no Caju: os recursos garantem raquetes, petecas, uniformes, transporte, alimentação e
-              taxas de inscrição para crianças e adolescentes competirem.</p>
-            <p class="vakinha-recipient">Organização e recebimento por <b>Caio Mesquita</b> em nome da <b>Associação
-                Filantrópica Arte Salva Vidas (AFASV)</b> · CNPJ <span class="tabular">28.786.425/0001-97</span>.</p>
-
-            <div class="vakinha-progress">
-              <div class="vakinha-progress-head">
-                <span><b class="tabular">R$&nbsp;55,00</b> arrecadados de <b
-                    class="tabular">R$&nbsp;10.000,00</b></span>
-                <span class="vakinha-consult tabular">2 apoiadores · Consulta em 05/12/2026</span>
-              </div>
-              <div class="vakinha-track" role="progressbar" aria-label="Progresso da campanha na Vakinha"
-                aria-valuemin="0" aria-valuemax="10000" aria-valuenow="55"
-                aria-valuetext="R$ 55,00 arrecadados de R$ 10.000,00">
-                <div class="vakinha-fill" style="width: 0.55%"></div>
-              </div>
-              <p class="vakinha-step"><b>Próximo degrau:</b> faltam <b>R$&nbsp;45,00</b> para completar os
-                <b>R$&nbsp;100,00</b> de uma inscrição em competição.
-              </p>
-            </div>
-
-            <ul class="vakinha-tiers" aria-label="Faixas de contribuição da campanha">
-              <li><b>R$&nbsp;20</b><span>Ajuda a comprar petecas para os treinos</span></li>
-              <li><b>R$&nbsp;50</b><span>Ajuda com o transporte e a alimentação de um atleta</span></li>
-              <li><b>R$&nbsp;100</b><span>Ajuda a pagar a inscrição de um atleta em competição</span></li>
-            </ul>
-          </div>
-
-          <div class="vakinha-side">
-            <a class="btn on-light"
-              href="https://www.vakinha.com.br/6421537?utm_source=site-vakinha&utm_medium=site&utm_campaign=pagina-divulgacao"
-              target="_blank" rel="noopener noreferrer"><span>Contribuir na Vakinha</span></a>
-            <button type="button" class="vakinha-copy"
-              data-copy="https://www.vakinha.com.br/6421537?utm_source=site-vakinha&utm_medium=whatsapp&utm_campaign=pagina-divulgacao"
-              data-copy-label="Link da Vakinha para WhatsApp">Copiar link para WhatsApp</button>
-
-            <div class="vakinha-pix">
-              <span class="vakinha-pix-label">Pix direto da campanha</span>
-              <code class="vakinha-pix-key">6421537@vakinha.com.br</code>
-              <button type="button" class="vakinha-copy" data-copy="6421537@vakinha.com.br"
-                data-copy-label="Chave Pix da Vakinha">Copiar chave Pix</button>
-              <p class="vakinha-pix-note">O valor enviado para esta chave entra automaticamente na mesma campanha da
-                Vakinha.</p>
-            </div>
-          </div>
+    <section class="home-routes" aria-labelledby="routes-h">
+      <div class="home-routes-in">
+        <div class="home-routes-head">
+          <h2 id="routes-h">Explore o projeto</h2>
+          <p>Acesse diretamente a galeria de fotos, a campanha de apoio, as cotas empresariais ou nossos canais de
+            contato.</p>
         </div>
-
-        <ul class="ways" aria-label="Frentes de doação de itens físicos, serviços e encaminhamento para a Vakinha">
+        <ul class="route-grid">
           <li>
-            <button type="button" class="way-btn is-active" aria-pressed="true"
-              data-support-title="Van cedida ou transporte dos atletas"
-              data-support-detail="Apoio com van cedida ou frete para levar os atletas e a comissão técnica a torneios dentro e fora do Rio de Janeiro."
-              data-support-wa="Olá! Vi o site do Badminton AFASV e quero combinar apoio com van cedida ou transporte para os atletas."
-              data-support-cta="Combinar pelo WhatsApp"
-              data-support-format="Apoio direto — Van cedida ou transporte dos atletas">
-              <h3>Transporte</h3>
-              <p>Van cedida ou frete para levar atletas e comissão técnica aos torneios dentro e fora do Rio.</p>
-              <span class="way-tag">Selecionar frente</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="way-btn" aria-pressed="false" data-support-title="Lote de petecas e raquetes"
-              data-support-detail="Doação física de lotes de petecas iguais às de competição para treino e raquetes para competir em alto nível."
-              data-support-wa="Olá! Vi o site do Badminton AFASV e quero combinar a doação de um lote de petecas ou raquetes."
-              data-support-cta="Combinar pelo WhatsApp" data-support-format="Apoio direto — Lote de petecas e raquetes">
-              <h3>Equipamentos</h3>
-              <p>Doação de lote de petecas de competição para treino e raquetes para os atletas competirem.</p>
-              <span class="way-tag">Selecionar frente</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="way-btn" aria-pressed="false"
-              data-support-title="Lote ou confecção de uniformes"
-              data-support-detail="Fornecimento ou confecção de uniformes oficiais para a equipe representar a comunidade nos torneios."
-              data-support-wa="Olá! Vi o site do Badminton AFASV e quero combinar doação ou confecção de uniformes da equipe."
-              data-support-cta="Combinar pelo WhatsApp" data-support-format="Apoio direto — Uniformes da equipe">
-              <h3>Uniformes</h3>
-              <p>Doação de lote ou confecção de uniformes oficiais para os eventos e pódios.</p>
-              <span class="way-tag">Selecionar frente</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="way-btn" aria-pressed="false" data-support-title="Kits de lanche e alimentação"
-              data-support-detail="Entrega de kits de lanche, frutas, água e almoço para os atletas nos dias de competição."
-              data-support-wa="Olá! Vi o site do Badminton AFASV e quero combinar a entrega de kits de lanche e almoço para competições."
-              data-support-cta="Combinar pelo WhatsApp" data-support-format="Apoio direto — Kits de lanche e almoço">
-              <h3>Alimentação</h3>
-              <p>Doação de kits de lanche e almoço para os atletas durante os campeonatos.</p>
-              <span class="way-tag">Selecionar frente</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="way-btn" aria-pressed="false"
-              data-support-title="Fisioterapia, serviços e estrutura"
-              data-support-detail="Apoio voluntário ou cedido com fisioterapia esportiva, preparação física, logística ou estrutura de treino."
-              data-support-wa="Olá! Vi o site do Badminton AFASV e quero combinar apoio com fisioterapia, serviços ou estrutura."
-              data-support-cta="Combinar pelo WhatsApp"
-              data-support-format="Apoio direto — Fisioterapia, serviços e estrutura">
-              <h3>Serviços e fisioterapia</h3>
-              <p>Apoio com fisioterapia esportiva, logística, estrutura de quadra ou divulgação dos treinos.</p>
-              <span class="way-tag">Selecionar frente</span>
-            </button>
-          </li>
-          <li>
-            <div class="way-static">
-              <h3>Inscrições em dinheiro</h3>
-              <p>Contribuições em dinheiro para taxas de inscrição entram exclusivamente pela Vakinha (R$&nbsp;100 cobre
-                uma inscrição).</p>
-              <a class="lnk" href="#vakinha">Ir para a Vakinha</a>
-            </div>
-          </li>
-        </ul>
-
-        <div class="support-bar" aria-live="polite">
-          <div class="support-bar-text">
-            <strong id="supportSummary">Opção selecionada: Van cedida ou transporte dos atletas</strong>
-            <span id="supportDetail">Apoio com van cedida ou frete para levar os atletas e a comissão técnica a torneios
-              dentro e fora do Rio de Janeiro.</span>
-          </div>
-          <div class="support-bar-actions">
-            <a class="btn on-light" id="supportWaBtn"
-              href="https://wa.me/5521980473086?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Badminton%20AFASV%20e%20quero%20combinar%20apoio%20com%20van%20cedida%20ou%20transporte%20para%20os%20atletas."
-              target="_blank" rel="noopener noreferrer"><span>Combinar pelo WhatsApp</span></a>
-            <a class="lnk" id="supportFormLink" href="#contato"
-              data-select-plan="Apoio direto — Van cedida ou transporte dos atletas">Preferir enviar mensagem</a>
-          </div>
-        </div>
-
-        <div class="close">
-          <p>Representa uma empresa ou comércio? Conheça as cotas com contrapartida de marca.</p>
-          <a class="btn" href="#planos"><span>Ver cotas para empresas</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="plans-sec" id="planos" data-nav="Planos" aria-labelledby="pl-h">
-      <div class="plans-in">
-        <h2 id="pl-h">Cotas para empresas e marcas</h2>
-        <p class="sub">Para comércios do bairro e empresas que querem associar a marca à equipe — sabendo exatamente o
-          que cada faixa financia em quadra.</p>
-        <!-- Valores de referência definidos na página: R$ 100 / R$ 180 / R$ 300 (confirmar com a AFASV se necessário) -->
-        <ul class="plans">
-          <li class="plan">
-            <h3>Apoio</h3>
-            <p class="for">Para pequenos comércios que mantêm a rotina semanal dos treinos.</p>
-            <p class="price"><small>a partir de</small><b>R$&nbsp;100</b><small>/mês</small></p>
-            <div class="plan-impact">
-              <strong>O que o recurso cobre</strong>
-              Petecas de treinamento, lanches e reposição de material do dia a dia.
-            </div>
-            <ul>
-              <li>Menção como apoiador oficial nas redes sociais</li>
-              <li>Certificado digital de parceria com a AFASV</li>
-            </ul>
-            <a class="btn" href="#contato" data-select-plan="Cota Apoio (R$ 100/mês)"><span>Solicitar cota
-                Apoio</span></a>
-          </li>
-          <li class="plan">
-            <h3>Parceiro</h3>
-            <p class="for">Para negócios que colocam a equipe dentro das competições locais.</p>
-            <p class="price"><small>a partir de</small><b>R$&nbsp;180</b><small>/mês</small></p>
-            <div class="plan-impact">
-              <strong>O que o recurso cobre</strong>
-              Taxas de inscrição em torneios locais e deslocamento dos atletas no Rio.
-            </div>
-            <ul>
-              <li>Logotipo em materiais gráficos e banners de divulgação</li>
-              <li>Marca destacada nas coberturas de competições e redes</li>
-            </ul>
-            <a class="btn" href="#contato" data-select-plan="Cota Parceiro (R$ 180/mês)"><span>Solicitar cota
-                Parceiro</span></a>
-          </li>
-          <li class="plan top">
-            <span class="plan-badge">Cota principal</span>
-            <h3>Patrocinador</h3>
-            <p class="for">Para marcas que querem estampar o uniforme e viabilizar viagens nacionais.</p>
-            <p class="price"><small>a partir de</small><b>R$&nbsp;300</b><small>/mês</small></p>
-            <div class="plan-impact">
-              <strong>O que o recurso cobre</strong>
-              Hospedagem, uniformes oficiais e inscrições em campeonatos nacionais.
-            </div>
-            <ul>
-              <li>Logo no uniforme oficial, conforme área disponível nas regras</li>
-              <li>Destaque prioritário em vídeos, pódios e ações da equipe</li>
-            </ul>
-            <a class="btn" href="#contato" data-select-plan="Cota Patrocinador (R$ 300/mês)"><span>Solicitar cota
-                Patrocinador</span></a>
-          </li>
-        </ul>
-        <p class="note">Valores mensais de referência. Contrapartidas e prazos são definidos diretamente com a diretoria
-          da AFASV.</p>
-
-        <div class="custom">
-          <div>
-            <h3>Cotas empresariais e parceria sob medida</h3>
-            <p>Sua empresa quer patrocinar um campeonato nacional, custear um lote de uniformes ou montar uma cota anual
-              personalizada? Preparamos uma proposta formal com o orçamento e objetivo da sua marca.</p>
-          </div>
-          <div class="custom-actions">
-            <a class="btn on-light" href="#contato" data-select-plan="Parceria empresarial sob medida"><span>Solicitar
-                proposta</span></a>
-            <button type="button" class="btn outline-theme" id="printProposalBtn"><span>Salvar proposta
-                (PDF)</span></button>
-          </div>
-        </div>
-
-        <div class="where">
-          <h3>Onde sua marca pode aparecer</h3>
-          <ul>
-            <li><b>Presença digital</b><span>Publicações nas redes sociais, menções à empresa, fotos e vídeos das
-                competições.</span></li>
-            <li><b>Nas competições</b><span>Marca associada à participação da equipe, eventos, campeonatos e materiais
-                de divulgação.</span></li>
-            <li><b>No uniforme</b><span>Espaços publicitários disponíveis, respeitando as áreas e dimensões das regras
-                do badminton.</span></li>
-            <li><b>No projeto</b><span>Sua empresa passa a fazer parte da trajetória de jovens atletas que representam a
-                AFASV.</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contato" data-nav="Contato" aria-labelledby="ct-h">
-      <div class="contact-in">
-        <div>
-          <h2 id="ct-h">Quer fazer parte?</h2>
-          <p class="lead">Escolha o canal que preferir para falar com a AFASV — mensagem direta pelo site, telefone,
-            WhatsApp, Instagram ou visita ao treino no Caju.</p>
-
-          <div class="contact-form-wrap">
-            <h3 class="contact-form-title">Envie sua mensagem direto para nosso e-mail</h3>
-            <p class="contact-form-sub">Recebemos em contatobadmintonafasv@gmail.com sem você precisar abrir outro
-              aplicativo.</p>
-            <form class="async-form" id="asyncForm" action="https://formsubmit.co/contatobadmintonafasv@gmail.com"
-              method="POST">
-              <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-              <div class="async-row">
-                <div class="async-field">
-                  <label for="fNome">Seu nome ou empresa</label>
-                  <input id="fNome" name="nome" type="text" placeholder="Ex.: Maria Silva / Mercado Caju" required>
-                </div>
-                <div class="async-field">
-                  <label for="fRetorno">Seu e-mail ou telefone</label>
-                  <input id="fRetorno" name="contato_retorno" type="text"
-                    placeholder="Ex.: nome@empresa.com ou (21) 9..." required>
-                </div>
-              </div>
-              <div class="async-field">
-                <label for="fFormato">Formato de interesse</label>
-                <select id="fFormato" name="formato">
-                  <optgroup label="Apoio direto — itens físicos e serviços (Pessoa física)">
-                    <option value="Apoio direto — Van cedida ou transporte dos atletas">Apoio direto — Van cedida ou
-                      transporte dos atletas</option>
-                    <option value="Apoio direto — Lote de petecas e raquetes">Apoio direto — Lote de petecas e raquetes
-                    </option>
-                    <option value="Apoio direto — Uniformes da equipe">Apoio direto — Uniformes da equipe</option>
-                    <option value="Apoio direto — Kits de lanche e almoço">Apoio direto — Kits de lanche e almoço
-                    </option>
-                    <option value="Apoio direto — Fisioterapia, serviços e estrutura">Apoio direto — Fisioterapia,
-                      serviços e estrutura</option>
-                    <option value="Agendar visita a um treino no Caju">Agendar visita a um treino no Caju</option>
-                  </optgroup>
-                  <optgroup label="Patrocínio de marca (Empresa)">
-                    <option value="Cota Apoio (R$ 100/mês)" data-pj="true">Cota Apoio (a partir de R$ 100/mês)</option>
-                    <option value="Cota Parceiro (R$ 180/mês)" data-pj="true">Cota Parceiro (a partir de R$ 180/mês)
-                    </option>
-                    <option value="Cota Patrocinador (R$ 300/mês)" data-pj="true">Cota Patrocinador (a partir de R$
-                      300/mês)</option>
-                    <option value="Parceria empresarial sob medida" data-pj="true">Parceria empresarial sob medida (PJ)
-                    </option>
-                  </optgroup>
-                </select>
-              </div>
-              <div class="pj-fields" id="pjFields" hidden>
-                <div class="async-row">
-                  <div class="async-field">
-                    <label for="fCnpj">CNPJ da empresa (opcional)</label>
-                    <input id="fCnpj" name="cnpj_empresa" type="text" placeholder="00.000.000/0001-00" disabled>
-                  </div>
-                  <div class="async-field">
-                    <label for="fCargo">Seu cargo ou área</label>
-                    <input id="fCargo" name="cargo" type="text" placeholder="Ex.: Marketing / Diretoria" disabled>
-                  </div>
-                </div>
-                <div class="async-field">
-                  <label for="fPeriodo">Período pretendido</label>
-                  <select id="fPeriodo" name="periodo" disabled>
-                    <option value="Mensal contínuo">Mensal contínuo</option>
-                    <option value="Campeonato / ação específica">Campeonato ou ação específica</option>
-                    <option value="Anual">Anual</option>
-                    <option value="A combinar">A combinar com a AFASV</option>
-                  </select>
-                </div>
-              </div>
-              <div class="async-field">
-                <label for="fMsg">Mensagem</label>
-                <textarea id="fMsg" name="mensagem"
-                  placeholder="Conte brevemente como gostaria de apoiar ou peça retorno com apresentação da AFASV."></textarea>
-              </div>
-              <div class="async-actions">
-                <button type="submit" class="btn" id="asyncSubmitBtn"><span>Enviar mensagem</span></button>
-                <button type="button" class="copy-btn" id="asyncCopyBtn">Copiar texto</button>
-              </div>
-              <p class="form-privacy">Seus dados servem apenas para retornarmos este contato. A mensagem é enviada
-                diretamente para contatobadmintonafasv@gmail.com.</p>
-              <p class="form-status" id="formStatus" aria-live="polite"></p>
-            </form>
-          </div>
-        </div>
-
-        <ul class="chan">
-          <li>
-            <a class="chan-row"
-              href="https://wa.me/5521980473086?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Badminton%20AFASV%20e%20gostaria%20de%20conversar%20sobre%20apoio%20ou%20patroc%C3%ADnio."
-              target="_blank" rel="noopener noreferrer">
-              <small>WhatsApp</small>
-              <b>(21) 98047-3086</b>
+            <a class="route-card" href="galeria/index.html">
+              <h3>Galeria e Álbum</h3>
+              <p>Veja o mosaico da equipe e navegue pelas 24 fotografias de treinos e pódios.</p>
+              <span>Abrir galeria</span>
             </a>
           </li>
           <li>
-            <a class="chan-row" href="tel:+5521980473086">
-              <small>Ligar direto</small>
-              <b>(21) 98047-3086</b>
+            <a class="route-card" href="apoie/index.html">
+              <h3>Apoio Direto</h3>
+              <p>Contribua na Vakinha oficial, via Pix ou combine doação de itens e serviços.</p>
+              <span>Como apoiar</span>
             </a>
           </li>
           <li>
-            <a class="chan-row" href="https://www.instagram.com/badminton.asv/" target="_blank"
-              rel="noopener noreferrer">
-              <small>Instagram (DM)</small>
-              <b>@badminton.asv</b>
+            <a class="route-card" href="empresas/index.html">
+              <h3>Cotas para Empresas</h3>
+              <p>Conheça as faixas de patrocínio mensal, contrapartidas e proposta em PDF.</p>
+              <span>Ver cotas</span>
             </a>
           </li>
           <li>
-            <div class="chan-row">
-              <small>E-mail</small>
-              <div class="chan-copy-wrap">
-                <a href="mailto:contatobadmintonafasv@gmail.com"><b>contatobadmintonafasv@gmail.com</b></a>
-                <button type="button" class="copy-btn" data-copy="contatobadmintonafasv@gmail.com"
-                  data-copy-label="E-mail">Copiar e-mail</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="chan-row">
-              <small>Visite um treino</small>
-              <div class="chan-copy-wrap">
-                <div>
-                  <a class="addr-link"
-                    href="https://www.google.com/maps/search/?api=1&query=Rua+General+Sampaio%2C+74+Caju+Rio+de+Janeiro+RJ"
-                    target="_blank" rel="noopener noreferrer"
-                    aria-label="Abrir endereço no Google Maps: Rua General Sampaio, 74 — Fundos, Caju, Rio de Janeiro/RJ">
-                    <span class="addr">Rua General Sampaio, 74 — Fundos<br>Caju — Rio de Janeiro/RJ</span>
-                  </a>
-                  <span class="visit-hours">Treinos: segundas a sextas, das 17h às 20h</span>
-                </div>
-                <button type="button" class="copy-btn"
-                  data-copy="Rua General Sampaio, 74 — Fundos, Caju, Rio de Janeiro/RJ"
-                  data-copy-label="Endereço">Copiar endereço</button>
-              </div>
-            </div>
+            <a class="route-card" href="contato/index.html">
+              <h3>Contato e Visitas</h3>
+              <p>Envie mensagem pelo site, fale no WhatsApp ou agende uma visita ao treino no Caju.</p>
+              <span>Falar com a AFASV</span>
+            </a>
           </li>
         </ul>
-
-        <p class="close2">Uma parceria hoje pode fazer parte da conquista de amanhã.</p>
       </div>
     </section>
   </main>
@@ -746,10 +569,10 @@
       <nav aria-label="Rodapé">
         <a href="#resultados">Resultados</a>
         <a href="#equipe">A equipe</a>
-        <a href="#galeria">Galeria</a>
-        <a href="#apoie">Como apoiar</a>
-        <a href="#planos">Planos</a>
-        <a href="#contato">Contato</a>
+        <a href="galeria/index.html">Galeria</a>
+        <a href="apoie/index.html">Como apoiar</a>
+        <a href="empresas/index.html">Empresas</a>
+        <a href="contato/index.html">Contato</a>
         <a href="https://www.instagram.com/badminton.asv/" target="_blank" rel="noopener noreferrer">Instagram</a>
       </nav>
       <p class="legal">Badminton AFASV — Associação Filantrópica Arte Salva Vidas · CNPJ <span
@@ -760,133 +583,10 @@
     </div>
   </footer>
 
-  <!-- Proposta Executiva de 2 Páginas (visível apenas em Salvar proposta / Impressão) -->
-  <aside class="proposal-sheet" aria-hidden="true">
-    <div class="prop-page prop-page-1">
-      <div class="prop-head">
-        <div class="prop-brand">Badminton<span>.ASV</span></div>
-        <div class="prop-meta">
-          Associação Filantrópica Arte Salva Vidas (AFASV)<br>
-          CNPJ 28.786.425/0001-97 · Caju, Rio de Janeiro/RJ
-        </div>
-      </div>
-
-      <h2 class="prop-title">Proposta de Patrocínio e Parceria</h2>
-      <p class="prop-lead">Fundada em 2017 no Caju (Rio de Janeiro), a AFASV usa o badminton como ferramenta de inclusão
-        social e formação esportiva de crianças e adolescentes da comunidade.</p>
-
-      <div class="prop-stats">
-        <div class="prop-stat"><b>82</b><span>medalhas conquistadas</span></div>
-        <div class="prop-stat"><b>32 / 19 / 31</b><span>1º, 2º e 3º lugares</span></div>
-        <div class="prop-stat"><b>2</b><span>campeonatos nacionais</span></div>
-        <div class="prop-stat"><b>Seg–Sex</b><span>treinos 17h às 20h</span></div>
-      </div>
-
-      <h3 class="prop-h">Por que seu apoio coloca atletas no pódio</h3>
-      <ul class="prop-list">
-        <li><b>Treinamento diário:</b> petecas iguais às de competição para treino, raquetes de qualidade e reposição de
-          material.</li>
-        <li><b>Logística de torneios:</b> van para transporte dos atletas e da comissão técnica em campeonatos dentro e
-          fora do Rio.</li>
-        <li><b>Alimentação e viagens:</b> kits de lanche e almoço durante as competições, inscrições e hospedagem fora
-          da cidade.</li>
-        <li><b>Identidade da equipe:</b> produção de uniformes oficiais para representar a comunidade e as marcas
-          parceiras.</li>
-      </ul>
-    </div>
-
-    <div class="prop-page">
-      <div class="prop-head">
-        <div class="prop-brand">Badminton<span>.ASV</span></div>
-        <div class="prop-meta">Cotas de Patrocínio · Página 2 / 2</div>
-      </div>
-
-      <h3 class="prop-h">Cotas de referência e aplicação direta dos recursos</h3>
-      <div class="prop-tiers">
-        <div class="prop-tier">
-          <h3>Apoio</h3>
-          <div class="prop-price">R$ 100 / mês</div>
-          <p><b>Cobre no treino:</b> petecas, lanches e material diário.</p>
-          <ul>
-            <li>Menção oficial nas redes sociais</li>
-            <li>Certificado digital de parceria</li>
-          </ul>
-        </div>
-        <div class="prop-tier">
-          <h3>Parceiro</h3>
-          <div class="prop-price">R$ 180 / mês</div>
-          <p><b>Cobre na competição local:</b> inscrições e transporte.</p>
-          <ul>
-            <li>Logo em materiais gráficos e banners</li>
-            <li>Destaque em coberturas de torneios</li>
-          </ul>
-        </div>
-        <div class="prop-tier is-main">
-          <h3>Patrocinador</h3>
-          <div class="prop-price">R$ 300 / mês</div>
-          <p><b>Cobre em viagem:</b> hospedagem, uniforme e inscrição nacional.</p>
-          <ul>
-            <li>Logo no uniforme oficial (conforme regras)</li>
-            <li>Destaque prioritário em vídeos e pódios</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="prop-box">
-        <b>Prazo, vigência e cotas sob medida:</b> formatos mensais, por campeonato específico ou anuais — ajustados
-        diretamente com a coordenação da AFASV, incluindo patrocínio máster, lotes de uniformes ou apoio com serviços e
-        estrutura.
-      </div>
-
-      <h3 class="prop-h">Onde sua marca aparece e canais de decisão</h3>
-      <div class="prop-contacts">
-        <div><b>Presença digital:</b> publicações, fotos e vídeos de treinos e pódios (@badminton.asv).</div>
-        <div><b>Uniforme e eventos:</b> aplicação da marca em áreas regulamentares e materiais de competição.</div>
-        <div><b>WhatsApp e telefone:</b> (21) 98047-3086</div>
-        <div><b>E-mail oficial:</b> contatobadmintonafasv@gmail.com</div>
-        <div><b>Endereço dos treinos:</b> Rua General Sampaio, 74 — Fundos, Caju, Rio de Janeiro/RJ</div>
-        <div><b>Horário de visitas:</b> segundas a sextas, das 17h às 20h</div>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Lightbox acessível da galeria -->
-  <dialog class="lightbox" id="lightbox" aria-labelledby="lbCap">
-    <div class="lightbox-in">
-      <div class="lightbox-bar">
-        <span class="lightbox-count" id="lbCount">1 / 5</span>
-        <div class="lightbox-controls">
-          <button type="button" class="icon-btn" id="lbPrev" aria-label="Foto anterior">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-              stroke-linejoin="round" aria-hidden="true">
-              <path d="m15 18-6-6 6-6" />
-            </svg>
-          </button>
-          <button type="button" class="icon-btn" id="lbNext" aria-label="Próxima foto">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-              stroke-linejoin="round" aria-hidden="true">
-              <path d="m9 18 6-6-6-6" />
-            </svg>
-          </button>
-          <button type="button" class="icon-btn" id="lbClose" aria-label="Fechar visualização">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-              stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 6 6 18M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-      </div>
-      <div class="lightbox-media" id="lbMedia"></div>
-      <div class="lightbox-foot">
-        <p class="lightbox-cap" id="lbCap"></p>
-        <span class="lightbox-credit" id="lbCredit">Fotografia: Marcos Samerson · Uso autorizado pelos responsáveis
-          legais</span>
-      </div>
-      <div class="lightbox-thumbs" id="lbThumbs" aria-label="Miniaturas do álbum"></div>
-    </div>
-  </dialog>
-
-  <script type="module" src="assets/js/main.js"></script>
+  <script defer src="assets/js/components/navigation.js"></script>
+  <script defer src="assets/js/components/podium.js"></script>
+  <script defer src="assets/js/components/about.js"></script>
+  <script defer src="assets/js/main.js"></script>
 </body>
 
 </html>

@@ -1,17 +1,14 @@
-/* Ponto de entrada ES Module — Orquestra todos os componentes do Badminton.ASV */
-import { initNavigation } from './components/navigation.js';
-import { initPodium } from './components/podium.js';
-import { initGalleryLightbox } from './components/gallery-lightbox.js';
-import { initContactForm } from './components/contact-form.js';
-import { initSupportSelector } from './components/support-selector.js';
-import { initClipboard } from './components/clipboard.js';
+/* Ponto de entrada — Orquestra todos os componentes carregados na página */
+(function (app) {
+  const liveStatus = document.getElementById('liveStatus');
+  const reducedMotion = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 
-const liveStatus = document.getElementById('liveStatus');
-const reducedMotion = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  if (typeof app.initNavigation === 'function') app.initNavigation();
+  if (typeof app.initPodium === 'function') app.initPodium(reducedMotion);
+  if (typeof app.initAbout === 'function') app.initAbout(reducedMotion);
+  if (typeof app.initGalleryLightbox === 'function') app.initGalleryLightbox(reducedMotion);
 
-initNavigation();
-initPodium(reducedMotion);
-initGalleryLightbox(reducedMotion);
-const { preselectFormat } = initContactForm(liveStatus);
-initSupportSelector(liveStatus, preselectFormat);
-initClipboard(liveStatus);
+  const formApi = typeof app.initContactForm === 'function' ? app.initContactForm(liveStatus) : {};
+  if (typeof app.initSupportSelector === 'function') app.initSupportSelector(liveStatus, formApi?.preselectFormat);
+  if (typeof app.initClipboard === 'function') app.initClipboard(liveStatus);
+})(window.BadmintonASV = window.BadmintonASV || {});

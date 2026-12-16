@@ -1,0 +1,9 @@
+/* Página Empresas (/empresas/) */
+.plans-sec {
+  padding: clamp(48px, 7vw, 88px) var(--pad) clamp(64px, 9vw, 112px);
+}
+
+.plans-sec h2 {
+  font: italic 800 clamp(2rem, 4.2vw, 3.4rem) / 0.96 var(--display);
+  max-width: 16em;
+}
