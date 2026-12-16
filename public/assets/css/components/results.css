@@ -124,8 +124,13 @@
   transition: transform 0.75s var(--ease-out-expo), height 0.55s var(--ease-out-expo), background-color 0.2s ease, opacity 0.2s ease;
 }
 
-.has-js .bar {
-  transform: scaleY(0);
+@keyframes bar-rise {
+  from {
+    transform: scaleY(0.18);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
 
 .col-gold .bar {
@@ -146,15 +151,15 @@
 }
 
 .has-js .podium.in .bar {
-  transform: scaleY(1);
+  animation: bar-rise 0.75s var(--ease-out-expo) both;
 }
 
 .col:nth-child(2) .bar {
-  transition-delay: 0.1s;
+  animation-delay: 0.1s;
 }
 
 .col:nth-child(3) .bar {
-  transition-delay: 0.2s;
+  animation-delay: 0.2s;
 }
 
 .lbl {
@@ -192,12 +197,17 @@
   transition: transform 0.55s 0.45s var(--ease-out-expo), top 0.55s var(--ease-out-expo);
 }
 
-.has-js .ball {
-  transform: translateX(-50%) scale(0);
+@keyframes ball-pop {
+  from {
+    transform: translateX(-50%) scale(0.4);
+  }
+  to {
+    transform: translateX(-50%) scale(1);
+  }
 }
 
 .has-js .podium.in .ball {
-  transform: translateX(-50%) scale(1);
+  animation: ball-pop 0.55s 0.35s var(--ease-out-expo) both;
 }
 
 .res p.nac {
@@ -355,8 +365,17 @@
   transition: transform 0.7s var(--ease-out-expo), background-color 0.2s ease;
 }
 
-.has-js .season-wrap:not(.is-visible) .hbar-fill {
-  transform: scaleX(0);
+@keyframes hbar-grow {
+  from {
+    transform: scaleX(0.15);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.has-js .season-wrap.is-visible .hbar-fill {
+  animation: hbar-grow 0.65s var(--ease-out-expo) both;
 }
 
 .hbar-row.is-selected .hbar-fill,
@@ -694,9 +713,11 @@
   .bar,
   .hbar-fill {
     transform: none;
+    animation: none !important;
   }
 
   .ball {
     transform: translateX(-50%);
+    animation: none !important;
   }
 }

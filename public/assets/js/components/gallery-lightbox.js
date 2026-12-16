@@ -106,35 +106,21 @@
         thumbBtn.type = 'button';
         thumbBtn.className = 'lightbox-thumb';
         thumbBtn.setAttribute('aria-label', `Ir para foto ${idx + 1} de ${albumItems.length}`);
-        thumbBtn.textContent = String(idx + 1);
+        const thumbImg = document.createElement('img');
+        thumbImg.src = item.src;
+        thumbImg.alt = '';
+        thumbImg.loading = 'lazy';
+        thumbImg.decoding = 'async';
+        thumbBtn.appendChild(thumbImg);
         thumbBtn.addEventListener('click', () => showSlide(idx));
         lbThumbs.appendChild(thumbBtn);
       });
-    }
-
-    function loadThumbWindow(centerIdx) {
-      if (!lbThumbs || !albumItems.length) return;
-      const thumbNodes = lbThumbs.querySelectorAll('.lightbox-thumb');
-      const total = albumItems.length;
-      for (let offset = -2; offset <= 2; offset++) {
-        const idx = (centerIdx + offset + total) % total;
-        const btn = thumbNodes[idx];
-        if (!btn || btn.dataset.loaded === 'true') continue;
-        btn.dataset.loaded = 'true';
-        btn.textContent = '';
-        const thumbImg = document.createElement('img');
-        thumbImg.src = albumItems[idx].src;
-        thumbImg.alt = '';
-        thumbImg.decoding = 'async';
-        btn.appendChild(thumbImg);
-      }
     }
 
     function showSlide(index) {
       if (!albumItems.length || !lbMedia || !lbCap || !lbCount) return;
       buildThumbs();
       currentIndex = (index + albumItems.length) % albumItems.length;
-      loadThumbWindow(currentIndex);
 
       const item = albumItems[currentIndex];
       let lbImg = lbMedia.querySelector('img');
